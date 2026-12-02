@@ -1,0 +1,53 @@
+/* 3D hero — ported from ziad-karam-hero/index.html.
+   Changes vs original: scoped/prefixed selectors; in page flow (100svh) instead of position:fixed;
+   re-skinned to the site system (accent, fonts, bg). Sizes, timings and easing unchanged. */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate}
+.hero-stage{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;transition:filter .6s var(--ease-hero)}
+.hero.dim .hero-stage{filter:blur(6px) brightness(.6) saturate(.8)}
+.hero-vignette{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 22% 30% at 50% 50%, rgba(12,12,13,.45) 0%, rgba(12,12,13,0) 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, rgba(12,12,13,0) 55%, rgba(12,12,13,.85) 100%)}
+.hero .h-mono{font-family:var(--mono);letter-spacing:.02em}
+
+.hero-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:28px clamp(20px,4vw,56px);z-index:5}
+.hero-logo{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.hero-logo span{color:var(--accent)}
+.hero-nav ul{display:flex;gap:clamp(16px,3vw,40px);list-style:none;align-items:center;padding:0}
+.hero-nav a{color:var(--ink);text-decoration:none;font-size:14px;opacity:.75;transition:opacity .2s}
+.hero-nav a:hover,.hero-nav a:focus-visible{opacity:1}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hairline);border-radius:999px;padding:8px 14px;font-size:12px;opacity:1 !important}
+.hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:hero-blink 1.6s infinite}
+@keyframes hero-blink{50%{opacity:.3}}
+
+.hero-headline{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:4;pointer-events:none;max-width:min(680px,90vw)}
+.hero-eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.hero-headline h1{font-family:var(--display);font-size:clamp(44px,8vw,120px);line-height:.9;letter-spacing:-.045em;font-weight:800;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero-headline h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero-headline p{margin-top:18px;font-size:15px;color:var(--muted);max-width:420px;line-height:1.5}
+
+.hero-corner{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:4;text-align:right;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.8}
+.hero-corner b{color:var(--ink);font-weight:500}
+.hero-speed{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:6px}
+.hero-speed .bar{width:120px;height:2px;background:var(--hairline);position:relative;overflow:hidden}
+.hero-speed .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(1)}
+
+/* hover label (fixed, positioned from the projected card corner) */
+.hero-label{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0;width:240px;color:var(--ink);
+  transition:opacity .18s ease;will-change:transform}
+.hero-label.on{opacity:1}
+.hero-label .idx{font-family:var(--mono);letter-spacing:.02em;font-size:11px;color:var(--accent);margin-bottom:8px}
+.hero-label h3{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.hero-label .meta{font-family:var(--mono);letter-spacing:.02em;font-size:12px;color:var(--muted);line-height:1.6}
+.hero-label .cta{font-family:var(--mono);letter-spacing:.02em;margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:11px;
+  border:1px solid var(--hairline);border-radius:999px;padding:6px 12px;background:rgba(12,12,13,.5);backdrop-filter:blur(6px)}
+.hero-label.right{text-align:right}
+.hero-label .line{height:1px;background:var(--ink);opacity:.5;margin:10px 0;transform-origin:left;transform:scaleX(0);transition:transform .35s var(--ease-hero)}
+.hero-label.right .line{transform-origin:right}
+.hero-label.on .line{transform:scaleX(1)}
+
+@media (max-width:760px){
+  .hero-nav ul li:not(:last-child){display:none}
+  .hero-corner{display:none}
+}

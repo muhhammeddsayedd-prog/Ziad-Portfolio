@@ -1,0 +1,23 @@
+/* Design tokens — taken from ziad-portfolio/index.html (single system, per owner decision).
+   --ease-hero comes from the 3D hero and drives its morph / label / close transitions. */
+:root{
+  --bg:#0c0c0d;
+  --ink:#f3f1ec;
+  --still:#6c6c71;
+  --accent:#ff4d1f;
+  --line:#242428;
+  --card:#141416;
+
+  /* hero overlay tones (hero's --muted/--line re-based on --ink) */
+  --muted:rgba(243,241,236,.55);
+  --hairline:rgba(243,241,236,.14);
+
+  --display:"Bricolage Grotesque Variable","Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+
+  --ease-hero:cubic-bezier(.77,0,.18,1);
+  --ease-out:cubic-bezier(.2,.9,.3,1);
+  --header-h:60px;
+  color-scheme:dark;
+}

@@ -1,0 +1,56 @@
+/* Lightbox — the hero's morphing modal (ziad-karam-hero/index.html), now shared by
+   hero cards and the Work grid and playing the real video. Look and timings unchanged. */
+.lb-backdrop{position:fixed;inset:0;z-index:60;background:rgba(3,3,5,.5);opacity:0;pointer-events:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .5s var(--ease-hero)}
+.lb-backdrop.on{opacity:1;pointer-events:auto}
+.lb{position:fixed;z-index:70;display:block;overflow:hidden;background:#000;border-radius:36px;color:var(--ink);
+  box-shadow:0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08)}
+.lb-poster{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:opacity .45s ease}
+.lb-content{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;
+  grid-template-columns:var(--lb-vw,1.65fr) 1fr;opacity:0;transition:opacity .4s ease}
+.lb.ready .lb-content{opacity:1}
+.lb.ready .lb-poster{opacity:0}
+
+.lb-video{position:relative;background:#000;overflow:hidden}
+.lb-video video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;background:#000}
+.lb-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;
+  display:grid;place-items:center;transition:transform .25s var(--ease-hero),opacity .25s,background .2s}
+.lb-play:hover{transform:scale(1.08);background:rgba(255,255,255,.24)}
+.lb-video.playing .lb-play{opacity:0;pointer-events:none;transform:scale(.7)}
+.lb-controls{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);letter-spacing:.02em;font-size:11px;color:rgba(255,255,255,.8);
+  transition:opacity .3s}
+.lb-video::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.lb-controls{z-index:2}
+.lb-btn{background:none;border:none;color:#fff;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;padding:0;flex:none}
+.lb-track{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;cursor:pointer;position:relative;touch-action:none}
+.lb-track::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.lb-track i{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:3px;width:0}
+.lb-time{white-space:nowrap}
+.lb-tag{position:absolute;left:20px;top:18px;z-index:2;font-family:var(--mono);letter-spacing:.02em;font-size:11px;color:rgba(255,255,255,.75);
+  display:flex;gap:8px;align-items:center;text-transform:uppercase;max-width:calc(100% - 40px)}
+.lb-tag i{width:6px;height:6px;border-radius:50%;background:#ff3b30;flex:none}
+.lb-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.lb-info{padding:clamp(24px,3vw,44px);padding-right:clamp(28px,3.5vw,56px);display:flex;flex-direction:column;overflow:auto;
+  background:linear-gradient(180deg,#0c0c10,#060608)}
+.lb-info .idx{font-family:var(--mono);letter-spacing:.02em;font-size:11px;color:var(--accent);text-transform:uppercase}
+.lb-info h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em;line-height:.95;margin:14px 0 16px;overflow-wrap:anywhere}
+.lb-info p{font-size:14px;line-height:1.6;color:var(--muted)}
+.lb-info dl{font-family:var(--mono);letter-spacing:.02em;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:24px 0;font-size:13px;
+  border-top:1px solid var(--hairline);padding-top:20px}
+.lb-info dt{color:var(--muted);font-size:11px;text-transform:uppercase;padding-top:2px}
+.lb-info dd{margin:0}
+
+.lb-close{position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(243,241,236,.92);color:#07070a;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-90deg);
+  transition:opacity .3s, transform .45s var(--ease-hero)}
+.lb.ready .lb-close{opacity:1;transform:none}
+.lb-close:hover{transform:rotate(90deg) !important}
+
+@media (max-width:760px){
+  .lb-content{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .lb-info h2{font-size:30px}
+}
