@@ -8,7 +8,6 @@
     "preview": "vite preview --port 4173 --strictPort",
     "media": "node scripts/media.mjs",
     "test": "playwright test",
-    "test:prod": "BASE_URL=$BASE_URL playwright test",
     "validate": "html-validate dist/index.html"
   },
   "type": "module",

@@ -20,7 +20,8 @@ const MANIFEST = path.join(ROOT, 'src', 'data', 'projects.json');
 const FORCE = process.argv.includes('--force');
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 // bump when encoding settings change so cached outputs are rebuilt
-const PIPELINE_VERSION = 3;
+const PIPELINE_VERSION = 3;   // full videos
+const PREVIEW_VERSION = 2;    // preview / poster / thumb (regenerated without re-encoding full videos)
 
 import { SOURCES, ALIASES, DERIVED } from './media-sources.mjs';
 
@@ -61,6 +62,42 @@ function makeThumb(dir, slug, posterFile) {
   return `/media/${slug}/${putHashed(tmp, dir, 'thumb', 'webp')}`;
 }
 
+const small = (n) => `scale='if(gt(iw,ih),-2,${n})':'if(gt(iw,ih),${n},-2)':flags=lanczos`;
+
+/** visibility score of one frame: brightness + colour (dark intros / black frames score low) */
+function frameScore(src, t) {
+  const out = execFileSync('ffmpeg', ['-v', 'error', '-ss', t.toFixed(3), '-i', src, '-frames:v', '1',
+    '-vf', 'scale=96:-2,signalstats,metadata=print:file=-', '-f', 'null', '-']).toString();
+  const y = +(out.match(/YAVG=([d.]+)/) || [])[1] || 0, sat = +(out.match(/SATAVG=([d.]+)/) || [])[1] || 0;
+  return y + sat;
+}
+
+/** where the 6 s preview starts: 15% in by default, moved only if a candidate is clearly more visible */
+function pickStart(src, dur) {
+  if (dur <= 6.2) return 0;
+  const maxStart = dur - 6;
+  const cands = [.15, .25, .35, .45, .55, .65].map(k => Math.min(dur * k, maxStart));
+  const scored = cands.map(t => ({ t, s: frameScore(src, t + 0.5) }));
+  const base = scored[0], best = scored.reduce((a, b) => (b.s > a.s ? b : a));
+  return best.s > base.s * 1.25 + 8 ? best.t : base.t;
+}
+
+/** preview (6 s silent loop), poster (= preview's first frame) and hero thumb */
+function makePreviews(src, si, dir, slug) {
+  const start = pickStart(src, si.duration);
+  const len = Math.min(6, si.duration);
+  const tmpPrev = path.join(dir, '_preview.mp4');
+  ff(['-ss', start.toFixed(3), '-t', len.toFixed(3), '-i', src, '-an', '-vf', small(480),
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+    '-movflags', '+faststart', tmpPrev]);
+  const tmpPoster = path.join(dir, '_poster.webp');
+  ff(['-ss', start.toFixed(3), '-i', src, '-frames:v', '1', '-vf', small(720), '-c:v', 'libwebp', '-quality', '82', tmpPoster]);
+  const preview = putHashed(tmpPrev, dir, 'preview', 'mp4');
+  const poster = putHashed(tmpPoster, dir, 'poster', 'webp');
+  const thumb = makeThumb(dir, slug, path.join(dir, poster));
+  return { preview: `/media/${slug}/${preview}`, poster: `/media/${slug}/${poster}`, thumb, previewStart: +start.toFixed(2), psig: PREVIEW_VERSION };
+}
+
 function putHashed(tmp, dir, base, ext) {
   const name = `${base}.${hash8(tmp)}.${ext}`;
   for (const f of fs.readdirSync(dir)) if (f.startsWith(base + '.') && f.endsWith('.' + ext) && f !== name) fs.rmSync(path.join(dir, f));
@@ -82,9 +119,12 @@ for (const s of SOURCES) {
   const dir = path.join(OUT_DIR, s.slug);
   const old = prevBySlug[s.slug];
   const forced = FORCE || ONLY.includes(s.slug);
-  if (!forced && old && old.sig === sig && ['full', 'preview', 'poster'].every(k => fs.existsSync(path.join(ROOT, 'public', old[k])))) {
-    if (!old.thumb || !fs.existsSync(path.join(ROOT, 'public', old.thumb))) old.thumb = makeThumb(dir, s.slug, path.join(ROOT, 'public', old.poster));
-    items.push(old); console.log('skip   ', s.slug); continue;
+  if (!forced && old && old.sig === sig && fs.existsSync(path.join(ROOT, 'public', old.full))) {
+    const fresh = old.psig === PREVIEW_VERSION && ['preview', 'poster', 'thumb'].every(k => old[k] && fs.existsSync(path.join(ROOT, 'public', old[k])));
+    if (fresh) { items.push(old); console.log('skip   ', s.slug); continue; }
+    console.log('preview', s.slug);
+    items.push({ ...old, ...makePreviews(src, info(src), dir, s.slug) });
+    continue;
   }
   fs.mkdirSync(dir, { recursive: true });
   const si = info(src);
@@ -105,28 +145,13 @@ for (const s of SOURCES) {
     }
   }
 
-  // preview: 6 s silent loop for the grid, ~15% in so it skips black openings
-  const start = si.duration <= 6.2 ? 0 : Math.min(si.duration * 0.15, si.duration - 6);
-  const len = Math.min(6, si.duration);
-  const small = (n) => `scale='if(gt(iw,ih),-2,${n})':'if(gt(iw,ih),${n},-2)':flags=lanczos`;
-  const tmpPrev = path.join(dir, '_preview.mp4');
-  ff(['-ss', start.toFixed(3), '-t', len.toFixed(3), '-i', src, '-an', '-vf', small(480),
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-    '-movflags', '+faststart', tmpPrev]);
-
-  // poster: the preview's first frame, so there is no jump when the preview starts
-  const tmpPoster = path.join(dir, '_poster.webp');
-  ff(['-ss', start.toFixed(3), '-i', src, '-frames:v', '1', '-vf', small(720), '-c:v', 'libwebp', '-quality', '82', tmpPoster]);
-
   const full = putHashed(tmpFull, dir, 'full', 'mp4');
-  const preview = putHashed(tmpPrev, dir, 'preview', 'mp4');
-  const poster = putHashed(tmpPoster, dir, 'poster', 'webp');
-  const thumb = makeThumb(dir, s.slug, path.join(dir, poster));
+  const pv = makePreviews(src, si, dir, s.slug);
   const fi = info(path.join(dir, full));
   items.push({
     slug: s.slug, source: s.file, sig,
     width: fi.width, height: fi.height, duration: +fi.duration.toFixed(2), hasAudio: fi.hasAudio,
-    full: `/media/${s.slug}/${full}`, preview: `/media/${s.slug}/${preview}`, poster: `/media/${s.slug}/${poster}`, thumb,
+    full: `/media/${s.slug}/${full}`, ...pv,
     bytes: fs.statSync(path.join(dir, full)).size,
   });
 }

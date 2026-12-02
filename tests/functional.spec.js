@@ -31,11 +31,22 @@ test('every in-page link and button works', async ({ page }) => {
   await gotoReady(page);
   const hashes = await page.locator('a[href^="#"]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').slice(1)))]);
   for (const id of hashes) expect(await page.locator(`[id="${id}"]`).count(), `#${id} exists`).toBe(1);
-  // nav: Work link scrolls the Work section to the top
-  await page.locator('.hero-nav a[href="#work"]').click();
-  await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('work').getBoundingClientRect().top - 60))).toBeLessThan(4);
+  // nav: on desktop "Work" scrolls Work under the header; on phones the original hero nav shows only the
+  // availability pill (other items hidden below 760px by design), which scrolls to Contact
+  const work = page.locator('.hero-nav a[href="#work"]');
+  const target = (await work.isVisible()) ? 'work' : 'contact';
+  await page.locator(target === 'work' ? '.hero-nav a[href="#work"]' : '.hero-pill').click();
+  await expect.poll(() => page.evaluate(id => {
+    const top = document.getElementById(id).getBoundingClientRect().top;
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2; // contact may sit at page end
+    return Math.abs(top - 60) < 4 || (atBottom && top >= 0 && top < innerHeight);
+  }, target)).toBe(true);
   await expect(page.locator('#siteHeader')).toHaveClass(/on/);
-  await page.locator('#siteHeader a[href="#contact"]').click().catch(() => {}); // hidden on phones
+  const headerContact = page.locator('#siteHeader a[href="#contact"]'); // header nav is hidden below 600px (original)
+  if (await headerContact.isVisible()) {
+    await headerContact.click();
+    await expect.poll(() => page.evaluate(() => document.getElementById('contact').getBoundingClientRect().top < innerHeight)).toBe(true);
+  }
   // rewind returns to the top
   await page.locator('#rewind').scrollIntoViewIfNeeded();
   await page.locator('#rewind').click();

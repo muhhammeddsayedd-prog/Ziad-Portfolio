@@ -15,7 +15,9 @@
       "preview": "/media/eram-group-showreel/preview.d8b0de0f.mp4",
       "poster": "/media/eram-group-showreel/poster.2430f606.webp",
       "bytes": 12958025,
-      "thumb": "/media/eram-group-showreel/thumb.228fce3f.webp"
+      "thumb": "/media/eram-group-showreel/thumb.228fce3f.webp",
+      "previewStart": 7.28,
+      "psig": 2
     },
     {
       "slug": "burghr-new-branch",
@@ -29,7 +31,9 @@
       "preview": "/media/burghr-new-branch/preview.df0f6cd3.mp4",
       "poster": "/media/burghr-new-branch/poster.ffc8301e.webp",
       "bytes": 4154965,
-      "thumb": "/media/burghr-new-branch/thumb.9148e584.webp"
+      "thumb": "/media/burghr-new-branch/thumb.9148e584.webp",
+      "previewStart": 3.35,
+      "psig": 2
     },
     {
       "slug": "el-santo-reel",
@@ -43,7 +47,9 @@
       "preview": "/media/el-santo-reel/preview.e0c8b4fc.mp4",
       "poster": "/media/el-santo-reel/poster.94eedb6c.webp",
       "bytes": 3366858,
-      "thumb": "/media/el-santo-reel/thumb.4944b66f.webp"
+      "thumb": "/media/el-santo-reel/thumb.4944b66f.webp",
+      "previewStart": 1.57,
+      "psig": 2
     },
     {
       "slug": "elevate-reel-branding",
@@ -57,7 +63,9 @@
       "preview": "/media/elevate-reel-branding/preview.853accf6.mp4",
       "poster": "/media/elevate-reel-branding/poster.33eda19b.webp",
       "bytes": 5170312,
-      "thumb": "/media/elevate-reel-branding/thumb.980fefdc.webp"
+      "thumb": "/media/elevate-reel-branding/thumb.980fefdc.webp",
+      "previewStart": 2.7,
+      "psig": 2
     },
     {
       "slug": "eram-media-ep01-brand-identity",
@@ -71,7 +79,9 @@
       "preview": "/media/eram-media-ep01-brand-identity/preview.6326396e.mp4",
       "poster": "/media/eram-media-ep01-brand-identity/poster.3a2170c2.webp",
       "bytes": 12031296,
-      "thumb": "/media/eram-media-ep01-brand-identity/thumb.8d121066.webp"
+      "thumb": "/media/eram-media-ep01-brand-identity/thumb.8d121066.webp",
+      "previewStart": 4.65,
+      "psig": 2
     },
     {
       "slug": "post-7-pool",
@@ -85,7 +95,9 @@
       "preview": "/media/post-7-pool/preview.02e1fd60.mp4",
       "poster": "/media/post-7-pool/poster.f9bcf1c3.webp",
       "bytes": 15849702,
-      "thumb": "/media/post-7-pool/thumb.8a590bf4.webp"
+      "thumb": "/media/post-7-pool/thumb.8a590bf4.webp",
+      "previewStart": 3.88,
+      "psig": 2
     },
     {
       "slug": "tbm-demand-attention",
@@ -99,7 +111,9 @@
       "preview": "/media/tbm-demand-attention/preview.b2f48335.mp4",
       "poster": "/media/tbm-demand-attention/poster.247e0d50.webp",
       "thumb": "/media/tbm-demand-attention/thumb.c81ec26b.webp",
-      "bytes": 18232029
+      "bytes": 18232029,
+      "previewStart": 2.25,
+      "psig": 2
     },
     {
       "slug": "club-01-type-animation",
@@ -113,7 +127,9 @@
       "preview": "/media/club-01-type-animation/preview.0d647f97.mp4",
       "poster": "/media/club-01-type-animation/poster.7db4fb1f.webp",
       "bytes": 2017662,
-      "thumb": "/media/club-01-type-animation/thumb.f39ea6ca.webp"
+      "thumb": "/media/club-01-type-animation/thumb.f39ea6ca.webp",
+      "previewStart": 0,
+      "psig": 2
     },
     {
       "slug": "eram-group-02",
@@ -127,7 +143,9 @@
       "preview": "/media/eram-group-02/preview.08d88028.mp4",
       "poster": "/media/eram-group-02/poster.a29032ab.webp",
       "bytes": 3804047,
-      "thumb": "/media/eram-group-02/thumb.66125a15.webp"
+      "thumb": "/media/eram-group-02/thumb.66125a15.webp",
+      "previewStart": 3.7,
+      "psig": 2
     },
     {
       "slug": "eram-media-eid-fitr",
@@ -141,7 +159,9 @@
       "preview": "/media/eram-media-eid-fitr/preview.31ef261e.mp4",
       "poster": "/media/eram-media-eid-fitr/poster.b5bd985e.webp",
       "bytes": 1677037,
-      "thumb": "/media/eram-media-eid-fitr/thumb.c52b6304.webp"
+      "thumb": "/media/eram-media-eid-fitr/thumb.c52b6304.webp",
+      "previewStart": 1.92,
+      "psig": 2
     },
     {
       "slug": "eram-media-ep02-positioning",
@@ -155,7 +175,9 @@
       "preview": "/media/eram-media-ep02-positioning/preview.666f63da.mp4",
       "poster": "/media/eram-media-ep02-positioning/poster.370edc0e.webp",
       "bytes": 16949894,
-      "thumb": "/media/eram-media-ep02-positioning/thumb.cb630acc.webp"
+      "thumb": "/media/eram-media-ep02-positioning/thumb.cb630acc.webp",
+      "previewStart": 5.98,
+      "psig": 2
     },
     {
       "slug": "eram-soft-01",
@@ -169,7 +191,9 @@
       "preview": "/media/eram-soft-01/preview.c0c7c84f.mp4",
       "poster": "/media/eram-soft-01/poster.d8ff7695.webp",
       "bytes": 2897420,
-      "thumb": "/media/eram-soft-01/thumb.668f12b1.webp"
+      "thumb": "/media/eram-soft-01/thumb.668f12b1.webp",
+      "previewStart": 3.57,
+      "psig": 2
     },
     {
       "slug": "outrun-deadlines",
@@ -183,7 +207,9 @@
       "preview": "/media/outrun-deadlines/preview.0f50e106.mp4",
       "poster": "/media/outrun-deadlines/poster.38f802e1.webp",
       "bytes": 4109239,
-      "thumb": "/media/outrun-deadlines/thumb.667ca059.webp"
+      "thumb": "/media/outrun-deadlines/thumb.667ca059.webp",
+      "previewStart": 1.37,
+      "psig": 2
     },
     {
       "slug": "saudi-national-day",
@@ -197,7 +223,9 @@
       "preview": "/media/saudi-national-day/preview.6b2ebddf.mp4",
       "poster": "/media/saudi-national-day/poster.36dff44e.webp",
       "bytes": 2374015,
-      "thumb": "/media/saudi-national-day/thumb.1280617e.webp"
+      "thumb": "/media/saudi-national-day/thumb.1280617e.webp",
+      "previewStart": 2.02,
+      "psig": 2
     },
     {
       "slug": "tbm-branding-motion",
@@ -211,7 +239,9 @@
       "preview": "/media/tbm-branding-motion/preview.dfbd83a5.mp4",
       "poster": "/media/tbm-branding-motion/poster.e3fc3055.webp",
       "bytes": 1564747,
-      "thumb": "/media/tbm-branding-motion/thumb.531967aa.webp"
+      "thumb": "/media/tbm-branding-motion/thumb.531967aa.webp",
+      "previewStart": 2.25,
+      "psig": 2
     },
     {
       "slug": "vip-baloot-tamatem",
@@ -225,7 +255,9 @@
       "preview": "/media/vip-baloot-tamatem/preview.881935ae.mp4",
       "poster": "/media/vip-baloot-tamatem/poster.51ecc283.webp",
       "bytes": 12145815,
-      "thumb": "/media/vip-baloot-tamatem/thumb.be85d61c.webp"
+      "thumb": "/media/vip-baloot-tamatem/thumb.be85d61c.webp",
+      "previewStart": 5.46,
+      "psig": 2
     },
     {
       "slug": "arcan-calendar",
@@ -239,7 +271,9 @@
       "preview": "/media/arcan-calendar/preview.b2760857.mp4",
       "poster": "/media/arcan-calendar/poster.87429909.webp",
       "bytes": 4363610,
-      "thumb": "/media/arcan-calendar/thumb.9295fb12.webp"
+      "thumb": "/media/arcan-calendar/thumb.9295fb12.webp",
+      "previewStart": 5.25,
+      "psig": 2
     },
     {
       "slug": "burghr-cola",
@@ -253,7 +287,9 @@
       "preview": "/media/burghr-cola/preview.99dc19f1.mp4",
       "poster": "/media/burghr-cola/poster.f0ff1482.webp",
       "bytes": 1116668,
-      "thumb": "/media/burghr-cola/thumb.5812abf1.webp"
+      "thumb": "/media/burghr-cola/thumb.5812abf1.webp",
+      "previewStart": 1.17,
+      "psig": 2
     },
     {
       "slug": "burghr-food",
@@ -267,7 +303,9 @@
       "preview": "/media/burghr-food/preview.fd4d5beb.mp4",
       "poster": "/media/burghr-food/poster.77d68c4c.webp",
       "bytes": 1854272,
-      "thumb": "/media/burghr-food/thumb.3cfcf23d.webp"
+      "thumb": "/media/burghr-food/thumb.3cfcf23d.webp",
+      "previewStart": 2,
+      "psig": 2
     },
     {
       "slug": "burghr-website",
@@ -281,7 +319,9 @@
       "preview": "/media/burghr-website/preview.774d27fb.mp4",
       "poster": "/media/burghr-website/poster.7e63999a.webp",
       "bytes": 2099935,
-      "thumb": "/media/burghr-website/thumb.35df7280.webp"
+      "thumb": "/media/burghr-website/thumb.35df7280.webp",
+      "previewStart": 2.44,
+      "psig": 2
     },
     {
       "slug": "club-01",
@@ -295,7 +335,9 @@
       "preview": "/media/club-01/preview.9fb2612f.mp4",
       "poster": "/media/club-01/poster.f247a97c.webp",
       "bytes": 6666436,
-      "thumb": "/media/club-01/thumb.bbe7a8f0.webp"
+      "thumb": "/media/club-01/thumb.bbe7a8f0.webp",
+      "previewStart": 2.9,
+      "psig": 2
     },
     {
       "slug": "el-santo-tacos-motion",
@@ -309,7 +351,9 @@
       "preview": "/media/el-santo-tacos-motion/preview.1505f917.mp4",
       "poster": "/media/el-santo-tacos-motion/poster.ba72fa1b.webp",
       "bytes": 500456,
-      "thumb": "/media/el-santo-tacos-motion/thumb.8d8aaecd.webp"
+      "thumb": "/media/el-santo-tacos-motion/thumb.8d8aaecd.webp",
+      "previewStart": 0.36,
+      "psig": 2
     },
     {
       "slug": "elevate-site",
@@ -323,7 +367,9 @@
       "preview": "/media/elevate-site/preview.68ebccf9.mp4",
       "poster": "/media/elevate-site/poster.3f97a845.webp",
       "bytes": 2292209,
-      "thumb": "/media/elevate-site/thumb.ae7143b0.webp"
+      "thumb": "/media/elevate-site/thumb.ae7143b0.webp",
+      "previewStart": 2.42,
+      "psig": 2
     },
     {
       "slug": "eramex-cities-routes",
@@ -337,7 +383,9 @@
       "preview": "/media/eramex-cities-routes/preview.d88d6b2e.mp4",
       "poster": "/media/eramex-cities-routes/poster.d1df4ddc.webp",
       "bytes": 2743825,
-      "thumb": "/media/eramex-cities-routes/thumb.5034bcc5.webp"
+      "thumb": "/media/eramex-cities-routes/thumb.5034bcc5.webp",
+      "previewStart": 3,
+      "psig": 2
     },
     {
       "slug": "eramex-eid",
@@ -351,7 +399,9 @@
       "preview": "/media/eramex-eid/preview.27ac3514.mp4",
       "poster": "/media/eramex-eid/poster.76dcdfb4.webp",
       "bytes": 3134567,
-      "thumb": "/media/eramex-eid/thumb.36a03b81.webp"
+      "thumb": "/media/eramex-eid/thumb.36a03b81.webp",
+      "previewStart": 3.64,
+      "psig": 2
     },
     {
       "slug": "eramex-vsl",
@@ -365,7 +415,9 @@
       "preview": "/media/eramex-vsl/preview.4bc80981.mp4",
       "poster": "/media/eramex-vsl/poster.47186e14.webp",
       "bytes": 4844348,
-      "thumb": "/media/eramex-vsl/thumb.48e4dc61.webp"
+      "thumb": "/media/eramex-vsl/thumb.48e4dc61.webp",
+      "previewStart": 5.95,
+      "psig": 2
     },
     {
       "slug": "eramgroup-brands",
@@ -379,7 +431,9 @@
       "preview": "/media/eramgroup-brands/preview.0da677d4.mp4",
       "poster": "/media/eramgroup-brands/poster.641e76d4.webp",
       "bytes": 10230433,
-      "thumb": "/media/eramgroup-brands/thumb.1d5645f3.webp"
+      "thumb": "/media/eramgroup-brands/thumb.1d5645f3.webp",
+      "previewStart": 3.13,
+      "psig": 2
     },
     {
       "slug": "erammedia-cube-journey",
@@ -393,7 +447,9 @@
       "preview": "/media/erammedia-cube-journey/preview.1d8dd398.mp4",
       "poster": "/media/erammedia-cube-journey/poster.fabcb6b0.webp",
       "bytes": 4360767,
-      "thumb": "/media/erammedia-cube-journey/thumb.509f2481.webp"
+      "thumb": "/media/erammedia-cube-journey/thumb.509f2481.webp",
+      "previewStart": 3.55,
+      "psig": 2
     },
     {
       "slug": "erammedia-egypt-branding",
@@ -407,7 +463,9 @@
       "preview": "/media/erammedia-egypt-branding/preview.81846651.mp4",
       "poster": "/media/erammedia-egypt-branding/poster.4d2d2164.webp",
       "bytes": 889474,
-      "thumb": "/media/erammedia-egypt-branding/thumb.ff48ae9e.webp"
+      "thumb": "/media/erammedia-egypt-branding/thumb.ff48ae9e.webp",
+      "previewStart": 1.58,
+      "psig": 2
     },
     {
       "slug": "marmar-logo",
@@ -421,7 +479,9 @@
       "preview": "/media/marmar-logo/preview.e24eafe8.mp4",
       "poster": "/media/marmar-logo/poster.27abd8ae.webp",
       "bytes": 139951,
-      "thumb": "/media/marmar-logo/thumb.ce27cca1.webp"
+      "thumb": "/media/marmar-logo/thumb.ce27cca1.webp",
+      "previewStart": 1.5,
+      "psig": 2
     },
     {
       "slug": "mascot-animation",
@@ -435,7 +495,9 @@
       "preview": "/media/mascot-animation/preview.496b984d.mp4",
       "poster": "/media/mascot-animation/poster.77f036e2.webp",
       "bytes": 776438,
-      "thumb": "/media/mascot-animation/thumb.42f3d4dc.webp"
+      "thumb": "/media/mascot-animation/thumb.42f3d4dc.webp",
+      "previewStart": 1.4,
+      "psig": 2
     },
     {
       "slug": "mega-home-logo",
@@ -449,7 +511,9 @@
       "preview": "/media/mega-home-logo/preview.60045dbf.mp4",
       "poster": "/media/mega-home-logo/poster.390ba8ad.webp",
       "bytes": 79989,
-      "thumb": "/media/mega-home-logo/thumb.c7d024ac.webp"
+      "thumb": "/media/mega-home-logo/thumb.c7d024ac.webp",
+      "previewStart": 0,
+      "psig": 2
     },
     {
       "slug": "nafisa",
@@ -463,7 +527,9 @@
       "preview": "/media/nafisa/preview.dc380271.mp4",
       "poster": "/media/nafisa/poster.d1bfd760.webp",
       "bytes": 9723984,
-      "thumb": "/media/nafisa/thumb.d37ed1a9.webp"
+      "thumb": "/media/nafisa/thumb.d37ed1a9.webp",
+      "previewStart": 11.76,
+      "psig": 2
     },
     {
       "slug": "summer-is-here",
@@ -477,7 +543,9 @@
       "preview": "/media/summer-is-here/preview.819ad74c.mp4",
       "poster": "/media/summer-is-here/poster.17d01f61.webp",
       "bytes": 622299,
-      "thumb": "/media/summer-is-here/thumb.d134a961.webp"
+      "thumb": "/media/summer-is-here/thumb.d134a961.webp",
+      "previewStart": 0,
+      "psig": 2
     },
     {
       "slug": "tbm-logo",
@@ -491,7 +559,9 @@
       "preview": "/media/tbm-logo/preview.da435fdc.mp4",
       "poster": "/media/tbm-logo/poster.ac6b21b9.webp",
       "bytes": 1021404,
-      "thumb": "/media/tbm-logo/thumb.530fe864.webp"
+      "thumb": "/media/tbm-logo/thumb.530fe864.webp",
+      "previewStart": 0,
+      "psig": 2
     },
     {
       "slug": "tbm-shapes-motion",
@@ -505,7 +575,9 @@
       "preview": "/media/tbm-shapes-motion/preview.c871d2de.mp4",
       "poster": "/media/tbm-shapes-motion/poster.a4e2e89b.webp",
       "bytes": 1581286,
-      "thumb": "/media/tbm-shapes-motion/thumb.dd861541.webp"
+      "thumb": "/media/tbm-shapes-motion/thumb.dd861541.webp",
+      "previewStart": 3,
+      "psig": 2
     }
   ]
 }

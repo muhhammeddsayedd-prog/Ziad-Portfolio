@@ -13,7 +13,7 @@
 .site-logo{font-family:var(--display);font-weight:800;text-decoration:none}
 
 /* ---------- shared section chrome ---------- */
-.sec{padding:96px 0;border-bottom:1px solid var(--line)}
+.sec{padding:96px 0;border-bottom:1px solid var(--line);overflow-x:clip} /* slide-in lines (fromL/fromR) must not widen the page */
 .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px;flex-wrap:wrap}
 .sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,64px);letter-spacing:-.025em;line-height:1}
 .sec-head h2.mono{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;line-height:1.5}
@@ -117,7 +117,7 @@
 @keyframes jit{0%{transform:translate(1px,-1px) rotate(-1deg)}50%{transform:translate(-1px,1px) rotate(1deg)}100%{transform:translate(1px,0)}}
 .contact:has(.mail:hover) .jit .ch,.contact:has(.mail:focus-visible) .jit .ch{animation-play-state:paused;transform:none}
 .contact .small{margin-top:26px;color:var(--still);max-width:46ch}
-.mail{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font-family:var(--display);font-weight:800;font-size:clamp(22px,4vw,48px);letter-spacing:-.02em;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:8px;transition:border-color .2s;max-width:100%;overflow-wrap:anywhere}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font-family:var(--display);font-weight:800;font-size:clamp(22px,4vw,48px);letter-spacing:-.02em;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:8px;transition:border-color .2s;max-width:100%}
 .mail .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,1.4,.4,1);color:var(--accent)}
 .mail:hover{border-color:var(--accent)}
 .mail:hover .arr{transform:translateX(12px)}
