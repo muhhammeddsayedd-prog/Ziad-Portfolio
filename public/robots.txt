@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ziad-karama-portfolio.vercel.app/sitemap.xml
