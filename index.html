@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -96,7 +96,7 @@
 
     <div class="scr wide q"><p class="scrub">I sweat the small things so you <span class="quiet">never notice</span> them.</p></div>
 
-    <div class="tools" aria-label="Tools">
+    <div class="tools" role="marquee" aria-label="Tools">
       <div class="tools-track" id="toolsTrack">
         <span class="ae-big">After Effects</span><span>Premiere Pro</span><span>Final Cut Pro</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>Higgsfield</span><span>Magnific</span><span>Sequencer</span><span>Claude</span>
       </div>
@@ -134,7 +134,7 @@
 <!-- hero hover label -->
 <div class="hero-label" id="heroLabel" aria-hidden="true">
   <div class="idx"></div>
-  <h3></h3>
+  <div class="ttl"></div>
   <div class="line"></div>
   <div class="meta"></div>
   <div class="cta">Click to open ↗</div>
@@ -143,7 +143,7 @@
 <!-- shared lightbox -->
 <div class="lb-backdrop" id="lbBackdrop"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
-  <img class="lb-poster" id="lbPoster" alt="">
+  <div class="lb-poster" id="lbPoster"></div>
   <div class="lb-content">
     <div class="lb-video" id="lbVideo">
       <video id="lbMedia" playsinline preload="none"></video>
@@ -163,7 +163,7 @@
     </div>
     <aside class="lb-info">
       <div class="idx" id="lbIdx"></div>
-      <h2 id="lbTitle"></h2>
+      <h2 id="lbTitle">Video</h2>
       <p id="lbDesc" hidden></p>
       <dl id="lbMeta"></dl>
     </aside>

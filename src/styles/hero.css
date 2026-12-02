@@ -38,7 +38,7 @@
   transition:opacity .18s ease;will-change:transform}
 .hero-label.on{opacity:1}
 .hero-label .idx{font-family:var(--mono);letter-spacing:.02em;font-size:11px;color:var(--accent);margin-bottom:8px}
-.hero-label h3{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.hero-label .ttl{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
 .hero-label .meta{font-family:var(--mono);letter-spacing:.02em;font-size:12px;color:var(--muted);line-height:1.6}
 .hero-label .cta{font-family:var(--mono);letter-spacing:.02em;margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:11px;
   border:1px solid var(--hairline);border-radius:999px;padding:6px 12px;background:rgba(12,12,13,.5);backdrop-filter:blur(6px)}

@@ -24,7 +24,7 @@ initHero(document.getElementById('hero'), lightbox);
 
 /* header slides in once the hero (which has its own nav) has scrolled away */
 const header = document.getElementById('siteHeader');
-new IntersectionObserver(([e]) => header.classList.toggle('on', !e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' })
+new IntersectionObserver(([e]) => header.classList.toggle('on', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }) // > header height: an edge-touching hero counts as intersecting
   .observe(document.getElementById('hero'));
 
 /* in-page anchors: smooth scroll (instant under reduced motion), focus the target for keyboard users */

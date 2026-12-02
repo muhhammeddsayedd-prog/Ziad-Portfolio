@@ -57,7 +57,7 @@ export function initLightbox() {
 
   /* ---------- content ---------- */
   function fill(p) {
-    poster.src = p.poster;
+    poster.style.backgroundImage = `url("${p.poster}")`;
     $('lbIdx').textContent = `${num(p.idx)} / ${PROJECTS.length} · ${p.category || aspectLabel(p.width, p.height)}`;
     $('lbTitle').textContent = p.title;
     const desc = $('lbDesc');

@@ -309,7 +309,7 @@ export function initHero(root, lightbox) {
   }
 
   /* hover label */
-  const lIdx = label.querySelector('.idx'), lTitle = label.querySelector('h3'), lMeta = label.querySelector('.meta');
+  const lIdx = label.querySelector('.idx'), lTitle = label.querySelector('.ttl'), lMeta = label.querySelector('.meta');
   let labelFor = null;
   const v3 = new Vector3();
   function toScreen(mesh, lx, ly) { // viewport px

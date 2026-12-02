@@ -103,12 +103,16 @@ export function initAbout() {
     const t = el.getAttribute('data-peak');
     if (t === 'play') {
       const final = el.textContent, glyphs = '#%&@*+=?', n = final.length; let i = 0;
+      // lock the word's box while it scrambles: glyphs of different widths would otherwise
+      // re-wrap the whole sentence every frame (layout shift). Same look, no reflow.
+      el.style.width = el.getBoundingClientRect().width + 'px';
+      el.style.whiteSpace = 'nowrap';
       const timer = setInterval(() => {
         let out = '';
         for (let k = 0; k < n; k++) out += (k < i) ? final[k] : glyphs[Math.floor(Math.random() * glyphs.length)];
         el.textContent = out;
         i += 0.5;
-        if (i >= n) { clearInterval(timer); el.textContent = final; el.classList.add('hit'); setTimeout(freeze, 150); }
+        if (i >= n) { clearInterval(timer); el.textContent = final; el.style.width = ''; el.style.whiteSpace = ''; el.classList.add('hit'); setTimeout(freeze, 150); }
       }, 70);
     } else if (t === 'focus') {
       const fks = $$('.fk', el); let j = 0;
