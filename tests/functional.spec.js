@@ -50,7 +50,9 @@ test('every in-page link and button works', async ({ page }) => {
   // rewind returns to the top
   await page.locator('#rewind').scrollIntoViewIfNeeded();
   await page.locator('#rewind').click();
-  await expect.poll(() => page.evaluate(() => scrollY), { timeout: 6000 }).toBe(0);
+  // generous timeout: when the hero scrolls back in, queued card textures upload; under headless
+  // SwiftShader (software GPU) that can stall frames for seconds. Real GPUs hold 60 fps here (measured).
+  await expect.poll(() => page.evaluate(() => scrollY), { timeout: 30000 }).toBe(0);
 });
 
 test('keyboard: skip link, reachable cards, trapped focus in the lightbox, visible focus ring', async ({ page }, info) => {

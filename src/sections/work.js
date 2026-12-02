@@ -33,10 +33,15 @@ export function initWork(root, lightbox) {
 
   /* masonry spans: each item spans ceil(height / 4px) grid rows */
   const ROW = 4;
-  const setSpan = li => li.style.setProperty('--span', String(Math.ceil(li.firstElementChild.getBoundingClientRect().height / ROW)));
-  // a card's height changes with column width and with font loading (title wrap) — not with its span
-  const spanRO = new ResizeObserver(entries => entries.forEach(e => setSpan(e.target.parentElement)));
-  [...grid.children].forEach(li => { setSpan(li); spanRO.observe(li.firstElementChild); });
+  // Spans come from ResizeObserver's own measurements (no forced layout). It reports every card once
+  // after the first layout, then again only when a card's height changes (column width, font load).
+  const spanRO = new ResizeObserver(entries => {
+    for (const e of entries) {
+      const h = e.borderBoxSize?.[0]?.blockSize ?? e.contentRect.height;
+      e.target.parentElement.style.setProperty('--span', String(Math.ceil(h / ROW)));
+    }
+  });
+  [...grid.children].forEach(li => spanRO.observe(li.firstElementChild));
 
   const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
   const buttons = [...root.querySelectorAll('.reel')];
@@ -61,7 +66,7 @@ export function initWork(root, lightbox) {
 
   const playIn = thumb => {
     const v = videos.get(thumb);
-    if (!v.src) { v.src = v.dataset.src; }
+    if (!v.getAttribute('src')) v.src = v.dataset.src;
     const pr = v.play();
     if (pr && pr.catch) pr.catch(() => {}); // e.g. iOS Low Power Mode: poster stays
   };

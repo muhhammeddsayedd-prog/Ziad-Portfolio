@@ -81,15 +81,30 @@ export function initHero(root, lightbox) {
     ctx.globalAlpha = 1;
   }
 
-  const cardCanvases = PROJECTS.map(() => { const c = document.createElement('canvas'); c.width = TEX_W; c.height = TEX_H; return c; });
-  const textures = PROJECTS.map((p, i) => {
-    drawCard(cardCanvases[i], p, i);
-    const tex = new CanvasTexture(cardCanvases[i]);
+  // Every card starts on one shared dark placeholder; its real texture is drawn ONCE (fonts + poster ready)
+  // and swapped in at most 2 per frame, so the GPU never re-uploads 36 large textures at once.
+  const ph = document.createElement('canvas'); ph.width = ph.height = 4;
+  const phCtx = ph.getContext('2d'); phCtx.fillStyle = '#141416'; phCtx.fillRect(0, 0, 4, 4);
+  const placeholder = new CanvasTexture(ph); placeholder.colorSpace = SRGBColorSpace;
+  const textures = PROJECTS.map(() => placeholder);
+  const ready = [];          // indices whose final texture is built and waiting to be swapped in
+  const toDraw = [];         // indices whose poster + fonts are ready; drawn one per frame (no long tasks)
+  let fontsLoaded = false;
+  function finalize(i) {
+    const cv = document.createElement('canvas'); cv.width = TEX_W; cv.height = TEX_H;
+    drawCard(cv, PROJECTS[i], i);
+    const tex = new CanvasTexture(cv);
     tex.colorSpace = SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    return tex;
-  });
-  const redraw = i => { drawCard(cardCanvases[i], PROJECTS[i], i); textures[i].needsUpdate = true; };
+    textures[i] = tex; ready.push(i);
+  }
+  function swapReady() {
+    if (fontsLoaded && toDraw.length) finalize(toDraw.shift());
+    for (let n = 0; n < 2 && ready.length; n++) {
+      const i = ready.shift();
+      for (const c of cards) if (c.pi === i) { c.mesh.material.map = textures[i]; c.mesh.material.needsUpdate = true; }
+    }
+  }
 
   /* ---------- starlight (unchanged) ---------- */
   const STAR_COLORS = [[1, .97, .9], [1, .88, .66], [.98, .8, .55], [1, .93, .84], [.95, .78, .72]].map(c => new Color(...c));
@@ -254,7 +269,7 @@ export function initHero(root, lightbox) {
     document.fonts.load('800 62px "Bricolage Grotesque Variable"'),
     document.fonts.load('500 20px "DM Mono"'), document.fonts.load('400 19px "DM Mono"'),
   ]).catch(() => {}) : Promise.resolve());
-  fontsReady.then(() => { if (!cancelled) PROJECTS.forEach((_, i) => redraw(i)); });
+  fontsReady.then(() => { fontsLoaded = true; });
   (async () => {
     const queue = PROJECTS.map((p, i) => i);
     const worker = async () => {
@@ -263,10 +278,11 @@ export function initHero(root, lightbox) {
         const img = new Image();
         img.decoding = 'async';
         img.src = PROJECTS[i].thumb;
-        try { await img.decode(); } catch { continue; }
-        await fontsReady;
+        let ok = true;
+        try { await img.decode(); } catch { ok = false; } // missing poster: card still gets its type
         if (cancelled) return;
-        images[i] = img; redraw(i);
+        if (ok) images[i] = img;
+        toDraw.push(i);
       }
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
@@ -422,6 +438,7 @@ export function initHero(root, lightbox) {
     stars.material.uniforms.uDim.value = lerp(stars.material.uniforms.uDim.value, anyFocus ? .55 : 1, damp(dt, .2));
     updateShooters(dt);
 
+    swapReady();
     renderer.render(scene, camera);
     updateLabel();
   }
@@ -431,12 +448,17 @@ export function initHero(root, lightbox) {
   const loop = () => { tick(); raf = requestAnimationFrame(loop); };
   const start = () => { if (!raf) { clock.getDelta(); raf = requestAnimationFrame(loop); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; label.classList.remove('on'); labelFor = null; };
-  const sync = () => ((inView || openCard) && !document.hidden ? start() : stop());
+  const sync = () => (started && (inView || openCard) && !document.hidden ? start() : stop());
   const io = new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (!inView) ndc.inside = false; sync(); });
   io.observe(root);
   document.addEventListener('visibilitychange', sync);
-  tick(); // first frame immediately
-  sync();
+  // compile shaders off the main thread (KHR_parallel_shader_compile) before the first frame,
+  // instead of blocking page start-up on synchronous compilation; falls back to a normal first frame
+  let started = false;
+  const begin = () => { if (started || cancelled) return; started = true; tick(); sync(); };
+  if (renderer.compileAsync && renderer.extensions.has('KHR_parallel_shader_compile')) renderer.compileAsync(scene, camera).then(begin, begin);
+  else begin();
+  setTimeout(begin, 3000); // never wait longer than this for the first frame
 
   // test/debug hook (read-only): which project each visible card shows
   root.dataset.cards = String(PROJECTS.length);
@@ -447,7 +469,7 @@ export function initHero(root, lightbox) {
     removeEventListener('scroll', onScroll);
     document.removeEventListener('pointerleave', onPointerLeave);
     document.removeEventListener('visibilitychange', sync);
-    textures.forEach(t => t.dispose());
+    new Set([placeholder, ...textures]).forEach(t => t.dispose());
     renderer.dispose();
   };
 }

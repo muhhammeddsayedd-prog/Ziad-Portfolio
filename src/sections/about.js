@@ -68,10 +68,11 @@ export function initAbout() {
   function scrub() {
     ticking = false;
     const h = window.innerHeight, mid = h * 0.78, span = h * 0.22;
-    wds.forEach(w => {
+    // read all positions, then write all opacities (interleaving forces a style recalc per word)
+    const tops = wds.map(w => w.getBoundingClientRect().top);
+    wds.forEach((w, i) => {
       if (w.classList.contains('fixed')) return;
-      const r = w.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (mid - r.top) / span));
+      const p = Math.max(0, Math.min(1, (mid - tops[i]) / span));
       if (w.classList.contains('quiet')) w.style.opacity = (0.2 + 0.08 * p).toFixed(3);
       else w.style.opacity = (0.22 + 0.78 * p).toFixed(3);
     });
@@ -81,7 +82,7 @@ export function initAbout() {
     new IntersectionObserver(([e]) => { aboutVisible = e.isIntersecting; if (aboutVisible) scrub(); }, { rootMargin: '20% 0px' }).observe(about);
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-    scrub();
+    // no initial call: the observer above runs it as soon as About approaches the viewport
   }
 
   /* ---------- in-view arming (services lines) ---------- */
