@@ -1,0 +1,29 @@
+{
+  "name": "ziad-karama-portfolio",
+  "version": "1.0.0",
+  "description": "Ziad Karama — motion design portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "media": "node scripts/media.mjs",
+    "test": "playwright test",
+    "test:prod": "BASE_URL=$BASE_URL playwright test",
+    "validate": "html-validate dist/index.html"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/dm-mono": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "html-validate": "^11.24.0",
+    "lighthouse": "^13.6.0",
+    "serve": "^14.2.8",
+    "vite": "^8.4.1"
+  },
+  "private": true
+}

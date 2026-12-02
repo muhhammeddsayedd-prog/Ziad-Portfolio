@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ziad Karam — Motion Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0908;
+    --fg:#f4f2ee;
+    --muted:rgba(244,242,238,.55);
+    --line:rgba(244,242,238,.14);
+    --accent:#c8ff3d;
+    --ease:cubic-bezier(.77,0,.18,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden;
+    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em}
+
+  /* ---------- HERO ---------- */
+  .hero{position:fixed;inset:0}
+  #stage{position:absolute;inset:0;display:block;width:100%;height:100%;transition:filter .6s var(--ease)}
+  .hero.dim #stage{filter:blur(6px) brightness(.6) saturate(.8)}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 22% 30% at 50% 50%, rgba(11,9,8,.45) 0%, rgba(11,9,8,0) 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, rgba(11,9,8,0) 55%, rgba(11,9,8,.85) 100%)}
+
+  nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+    padding:28px clamp(20px,4vw,56px);z-index:5}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--fg);text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:clamp(16px,3vw,40px);list-style:none;align-items:center}
+  nav a{color:var(--fg);text-decoration:none;font-size:14px;opacity:.75;transition:opacity .2s}
+  nav a:hover{opacity:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;opacity:1!important}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.3}}
+
+  .headline{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:4;pointer-events:none;max-width:min(680px,90vw)}
+  .headline .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .headline h1{font-size:clamp(44px,8vw,120px);line-height:.9;letter-spacing:-.045em;font-weight:700;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+  .headline h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+  .headline p{margin-top:18px;font-size:15px;color:var(--muted);max-width:420px;line-height:1.5}
+
+  .corner{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:4;text-align:right;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.8}
+  .corner b{color:var(--fg);font-weight:500}
+  .speed{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:6px}
+  .speed .bar{width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+  .speed .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(1)}
+
+  /* hover label */
+  .label{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0;width:240px;
+    transition:opacity .18s ease;will-change:transform}
+  .label.on{opacity:1}
+  .label .idx{font-size:11px;color:var(--accent);margin-bottom:8px}
+  .label h3{font-size:26px;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+  .label .meta{font-size:12px;color:var(--muted);line-height:1.6}
+  .label .cta{margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:11px;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(11,9,8,.5);backdrop-filter:blur(6px)}
+  .label.right{text-align:right}
+  .label .line{height:1px;background:var(--fg);opacity:.5;margin:10px 0;transform-origin:left;transform:scaleX(0);transition:transform .35s var(--ease)}
+  .label.right .line{transform-origin:right}
+  .label.on .line{transform:scaleX(1)}
+
+  /* ---------- MODAL ---------- */
+  .backdrop{position:fixed;inset:0;z-index:20;background:rgba(3,3,5,.5);opacity:0;pointer-events:none;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .5s var(--ease)}
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .modal{position:fixed;z-index:30;display:none;overflow:hidden;background:#000;border-radius:36px;
+    box-shadow:0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08)}
+  .modal .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+  .modal .content{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;
+    grid-template-columns:1.65fr 1fr;opacity:0;transition:opacity .4s ease}
+  .modal.ready .content{opacity:1}
+  .modal.ready .poster{opacity:0}
+
+  .video{position:relative;background:#000;overflow:hidden}
+  .video canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+    border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;
+    display:grid;place-items:center;transition:transform .25s var(--ease),opacity .25s,background .2s}
+  .video .play:hover{transform:scale(1.08);background:rgba(255,255,255,.24)}
+  .video.playing .play{opacity:0;pointer-events:none;transform:scale(.7)}
+  .video .controls{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:14px;
+    font-size:11px;color:rgba(255,255,255,.8)}
+  .video .pp{background:none;border:none;color:#fff;cursor:pointer;width:22px;height:22px;display:grid;place-items:center}
+  .video .track{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;cursor:pointer;position:relative}
+  .video .track i{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:3px;width:0}
+  .video .tag{position:absolute;left:20px;top:18px;font-size:11px;color:rgba(255,255,255,.75);
+    display:flex;gap:8px;align-items:center}
+  .video .tag i{width:6px;height:6px;border-radius:50%;background:#ff3b30}
+
+  .info{padding:clamp(24px,3vw,44px);padding-right:clamp(28px,3.5vw,56px);display:flex;flex-direction:column;overflow:auto;
+    background:linear-gradient(180deg,#0c0c10,#060608)}
+  .info .idx{font-size:11px;color:var(--accent);text-transform:uppercase}
+  .info h2{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em;line-height:.95;margin:14px 0 16px}
+  .info p{font-size:14px;line-height:1.6;color:var(--muted)}
+  .info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:24px 0;font-size:13px;
+    border-top:1px solid var(--line);padding-top:20px}
+  .info dt{color:var(--muted);font-size:11px;text-transform:uppercase;padding-top:2px}
+  .info .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .info .tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted)}
+  .info .go{margin-top:auto;padding-top:24px}
+  .info .go a{display:inline-flex;align-items:center;gap:10px;color:#07070a;background:var(--accent);
+    text-decoration:none;font-weight:500;font-size:14px;border-radius:999px;padding:12px 20px;transition:transform .2s}
+  .info .go a:hover{transform:translateX(4px)}
+
+  .close{position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(244,242,238,.92);color:#07070a;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-90deg);
+    transition:opacity .3s, transform .45s var(--ease)}
+  .modal.ready .close{opacity:1;transform:none}
+  .close:hover{transform:rotate(90deg)!important}
+
+  @media (max-width:760px){
+    .modal .content{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .video{aspect-ratio:16/10}
+    nav ul li:not(:last-child){display:none}
+    .corner{display:none}
+  }
+</style>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <canvas id="stage" aria-label="Animated stream of portfolio project cards"></canvas>
+  <div class="vignette"></div>
+
+  <nav>
+    <a class="logo" href="#">ZK<span>.</span></a>
+    <ul>
+      <li><a href="#">Work</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a class="pill mono" href="#"><i></i>Available — Q1 2027</a></li>
+    </ul>
+  </nav>
+
+  <div class="headline">
+    <div class="eyebrow mono">Motion Designer · 3D · Art Direction</div>
+    <h1>Ziad Karam<br><em>in motion.</em></h1>
+    <p>Hover a frame to slow the stream. Click to open the piece.</p>
+  </div>
+
+  <div class="corner mono">
+    <div><b>Selected work</b> 2022 — 2026</div>
+    <div class="speed">speed <span class="bar"><i id="speedBar"></i></span> <span id="speedVal">1.00×</span></div>
+  </div>
+</section>
+
+<div class="label" id="label" aria-hidden="true">
+  <div class="idx mono"></div>
+  <h3></h3>
+  <div class="line"></div>
+  <div class="meta mono"></div>
+  <div class="cta mono">Click to open ↗</div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <img class="poster" alt="" />
+  <div class="content">
+    <div class="video" id="video">
+      <canvas id="vcanvas"></canvas>
+      <div class="tag mono"><i></i><span id="vTag">PREVIEW</span></div>
+      <button class="play" id="bigPlay" aria-label="Play preview">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <div class="controls mono">
+        <button class="pp" id="pp" aria-label="Play/Pause"></button>
+        <div class="track" id="track"><i id="prog"></i></div>
+        <span id="time">00:00 / 00:30</span>
+      </div>
+    </div>
+    <aside class="info">
+      <div class="idx mono" id="mIdx"></div>
+      <h2 id="mTitle"></h2>
+      <p id="mDesc"></p>
+      <dl class="mono" id="mMeta"></dl>
+      <div class="tags mono" id="mTags"></div>
+      <div class="go"><a href="#">Full case study <span>→</span></a></div>
+    </aside>
+  </div>
+  <button class="close" id="close" aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* =========================================================
+   MOCK DATA
+   ========================================================= */
+const PROJECTS = [
+  { title:'Pulse',      client:'Nova Audio',       cat:'Brand Motion',       year:2026, style:'orbits',    c:['#1b1035','#5b2bd6','#ff7ad9'], dur:32, tools:['After Effects','Cinema 4D'],
+    desc:'A sonic identity made visible. Orbiting rings map every frequency band of the Nova sound logo, building a living mark that reacts to audio in real time.' },
+  { title:'Undertow',   client:'Tidal Films',      cat:'Title Sequence',     year:2025, style:'waves',     c:['#04131c','#0ea5b7','#d7fff6'], dur:58, tools:['Houdini','Nuke'],
+    desc:'Opening titles for a coastal thriller. Layered line-waves pull the typography under the surface, one credit at a time.' },
+  { title:'Modular',    client:'Grid Studio',      cat:'UI Motion',          year:2025, style:'grid',      c:['#121212','#f5f0e6','#ff5a1f'], dur:24, tools:['Figma','Rive','After Effects'],
+    desc:'A motion language for a modular design system — every transition is built from one breathing square and a strict 6-column rhythm.' },
+  { title:'Bloom',      client:'Aura Skincare',    cat:'Product Launch',     year:2026, style:'blobs',     c:['#12060a','#ff4d6d','#ffb703'], dur:30, tools:['Redshift','Cinema 4D'],
+    desc:'Soft, glowing light fields that bloom and fold around the product — a sensory launch film shot entirely in CG.' },
+  { title:'Velocity',   client:'Stride Running',   cat:'Commercial',         year:2024, style:'stripes',   c:['#0b0b0b','#e9ff70','#ffffff'], dur:15, tools:['After Effects','Blender'],
+    desc:'Fifteen seconds of pure pace. Diagonal speed-stripes and a hard-cut edit built for social first, broadcast second.' },
+  { title:'LOUD',       client:'Echo Festival',    cat:'Kinetic Type',       year:2025, style:'type',      c:['#0a0a0a','#ff3b30','#ffffff'], dur:20, word:'LOUD', tools:['After Effects','Glyphs'],
+    desc:'The festival identity, shouted. A custom display face set in endless counter-scrolling rows across every screen of the venue.' },
+  { title:'Portal',     client:'Helix Games',      cat:'3D Explainer',       year:2026, style:'tunnel',    c:['#05050f','#7cf5ff','#a26bff'], dur:45, tools:['Unreal Engine','Cinema 4D'],
+    desc:'An explainer that is also a trip — a never-ending tunnel of frames that pulls the player into Helix’s new multiverse mode.' },
+  { title:'Stardust',   client:'Orbit Labs',       cat:'Data Visualisation', year:2024, style:'particles', c:['#03030a','#ffd166','#6ee7ff'], dur:40, tools:['TouchDesigner','Houdini'],
+    desc:'Ten years of satellite data turned into a spiral galaxy. Each particle is one launch; colour encodes the orbit.' },
+  { title:'Echoes',     client:'Northern Records', cat:'Music Video',        year:2023, style:'waves',     c:['#1a0f00','#ff9f1c','#ffe8c2'], dur:212, tools:['After Effects','Trapcode'],
+    desc:'An audio-reactive music video where every line is a waveform of the track itself, slowly warming from dusk to dawn.' },
+  { title:'Signal',     client:'Wire Telecom',     cat:'Brand Identity',     year:2023, style:'grid',      c:['#0d1b2a','#e0e1dd','#3a86ff'], dur:28, tools:['After Effects','Illustrator'],
+    desc:'A rebrand built on a pixel grid that pulses like a network — the logo, the patterns and the UI all move in the same beat.' },
+  { title:'Halo',       client:'Lumen Watches',    cat:'Product Film',       year:2025, style:'orbits',    c:['#0a0a0a','#2e2e2e','#f4d58d'], dur:35, tools:['Cinema 4D','Octane'],
+    desc:'Precision in orbit. A macro product film where every gear and ring is choreographed to the tick of the movement.' },
+  { title:'Reel ’26', client:'Self-initiated', cat:'Showreel',          year:2026, style:'type',      c:['#efece6','#111111','#ff2e63'], dur:90, word:'MOVE', tools:['Everything'],
+    desc:'The yearly showreel — ninety seconds of the best frames from client work, experiments and late-night R&D.' },
+];
+const ROLES = ['Direction, Design, Animation','Lead Motion Designer','3D & Compositing','Art Direction, Animation'];
+
+/* =========================================================
+   GENERATIVE ARTWORK (used for card textures AND the "video")
+   ========================================================= */
+const TAU = Math.PI * 2;
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function rrect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x,y,w,h,r) : ctx.rect(x,y,w,h); }
+
+const STYLES = {
+  orbits(ctx,w,h,p,t,r){
+    const g = ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,p.c[0]); g.addColorStop(1,p.c[1]);
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    const cx=w/2, cy=h*.46, m=Math.min(w,h);
+    const core = ctx.createRadialGradient(cx,cy,0,cx,cy,m*.22); core.addColorStop(0,p.c[2]); core.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx,cy,m*.22,0,TAU); ctx.fill();
+    for(let i=0;i<10;i++){
+      const rad = m*(.07 + i*.042);
+      ctx.lineWidth = m*.003; ctx.strokeStyle = `rgba(255,255,255,${.1 + i*.03})`;
+      ctx.beginPath(); ctx.ellipse(cx,cy,rad,rad*(.55+.45*Math.cos(t*.4+i*.3)),t*.15,0,TAU); ctx.stroke();
+      const a = r()*TAU + t*(.5 + i*.13)*(i%2?1:-1);
+      ctx.fillStyle = i%3===0 ? p.c[2] : '#fff';
+      ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad*(.55+.45*Math.cos(t*.4+i*.3)), m*(.008+r()*.012),0,TAU); ctx.fill();
+    }
+  },
+  waves(ctx,w,h,p,t){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const n = 34;
+    for(let i=0;i<n;i++){
+      const y0 = h*(i+.5)/n, amp = h*.035*(1+Math.sin(i*.25+t*.8));
+      ctx.beginPath();
+      for(let x=0;x<=w;x+=w/90){
+        const y = y0 + Math.sin(x/w*TAU*1.4 + t*1.6 + i*.33)*amp + Math.sin(x/w*TAU*3.1 - t + i)*amp*.3;
+        x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle = i%4===0 ? p.c[2] : p.c[1];
+      ctx.globalAlpha = .35 + .65*(i/n); ctx.lineWidth = Math.max(1.2, w*.0035); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  },
+  grid(ctx,w,h,p,t){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const cols = w > h ? 10 : 6, size = w/cols, rows = Math.ceil(h/size);
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
+      const s = .5 + .45*Math.sin(t*2.2 - (i+j)*.45);
+      const sz = size*.86*s;
+      ctx.fillStyle = (i*7+j*3)%5===0 ? p.c[2] : p.c[1];
+      ctx.globalAlpha = .35 + .65*s;
+      rrect(ctx, i*size + (size-sz)/2, j*size + (size-sz)/2, sz, sz, sz*.25*(1-s)+2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  },
+  blobs(ctx,w,h,p,t,r){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const m = Math.max(w,h);
+    ctx.globalCompositeOperation = 'lighter';
+    for(let i=0;i<6;i++){
+      const sp = .4+r()*.6, ph = r()*TAU, ph2 = r()*TAU;
+      const x = w*(.5 + .34*Math.sin(t*.55*sp + ph)), y = h*(.5 + .34*Math.cos(t*.45*sp + ph2));
+      const rad = m*(.25 + r()*.2);
+      const g = ctx.createRadialGradient(x,y,0,x,y,rad);
+      g.addColorStop(0, p.c[1 + i%2]); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha = .55; ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  },
+  stripes(ctx,w,h,p,t){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const m = Math.min(w,h), d = Math.hypot(w,h), bw = m*.07;
+    ctx.save(); ctx.translate(w/2,h/2); ctx.rotate(-.55);
+    const off = (t*m*.35) % (bw*2);
+    ctx.fillStyle = p.c[1];
+    for(let x=-d; x<d; x+=bw*2) ctx.fillRect(x+off, -d, bw*(.35 + .65*((x/bw|0)%3===0)), d*2);
+    ctx.restore();
+    ctx.globalCompositeOperation = 'difference';
+    ctx.fillStyle = p.c[2];
+    ctx.beginPath(); ctx.arc(w/2 + Math.sin(t*.9)*w*.12, h/2, m*.3, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  },
+  type(ctx,w,h,p,t){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const rows = 7, fs = h/rows*1.02;
+    ctx.font = `700 ${fs}px "Space Grotesk", Arial Black, sans-serif`; ctx.textBaseline = 'top';
+    const word = (p.word||'MOTION') + ' ';
+    const tw = ctx.measureText(word).width;
+    for(let j=0;j<rows;j++){
+      const dir = j%2 ? 1 : -1;
+      let x = ((t*tw*.25*dir + j*tw*.37) % tw) - tw;
+      const y = j*h/rows - fs*.08;
+      for(; x < w; x += tw){
+        if(j%2){ ctx.fillStyle = p.c[1]; ctx.fillText(word, x, y); }
+        else   { ctx.strokeStyle = p.c[2]; ctx.lineWidth = Math.max(1.5, fs*.025); ctx.strokeText(word, x, y); }
+      }
+    }
+  },
+  tunnel(ctx,w,h,p,t){
+    ctx.fillStyle = p.c[0]; ctx.fillRect(0,0,w,h);
+    const n = 18;
+    ctx.save(); ctx.translate(w/2,h/2);
+    for(let i=0;i<n;i++){
+      const k = ((i + t*1.2) % n)/n, s = k*k*1.6;
+      ctx.save(); ctx.rotate(k*1.2 + t*.15);
+      ctx.strokeStyle = i%2 ? p.c[1] : p.c[2];
+      ctx.globalAlpha = Math.min(1, k*1.6); ctx.lineWidth = 1 + k*Math.min(w,h)*.012;
+      rrect(ctx, -w*s/2, -h*s/2, w*s, h*s, Math.min(w,h)*s*.08); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  },
+  particles(ctx,w,h,p,t){
+    const g = ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.7);
+    g.addColorStop(0,'#141432'); g.addColorStop(1,p.c[0]);
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    const m = Math.min(w,h), N = 420;
+    for(let i=0;i<N;i++){
+      const arm = i%3, k = i/N;
+      const a = k*TAU*2.2 + arm*TAU/3 + t*.25 + Math.sin(i*12.9898)*.25;
+      const rr = k*m*.62*(.92 + .08*Math.sin(t*2 + i));
+      const x = w/2 + Math.cos(a)*rr, y = h/2 + Math.sin(a)*rr*.85;
+      ctx.fillStyle = arm===0 ? p.c[1] : p.c[2];
+      ctx.globalAlpha = .4 + .6*Math.abs(Math.sin(i*7.3 + t*1.5));
+      ctx.beginPath(); ctx.arc(x,y, m*(.002 + .006*(1-k)),0,TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  },
+};
+
+function drawArt(ctx, w, h, p, i, t){
+  ctx.save();
+  STYLES[p.style](ctx, w, h, p, t, rng(1000 + i*97));
+  ctx.restore();
+}
+
+/* card texture = artwork + editorial overlay */
+const TEX_W = 512, TEX_H = 717;
+function makeCardCanvas(p, i){
+  const cv = document.createElement('canvas'); cv.width = TEX_W; cv.height = TEX_H;
+  const ctx = cv.getContext('2d');
+  drawArt(ctx, TEX_W, TEX_H, p, i, 2.5 + i*.7);
+  // overlay
+  const g = ctx.createLinearGradient(0, TEX_H*.5, 0, TEX_H);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.82)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,TEX_W,TEX_H);
+  const tg = ctx.createLinearGradient(0,0,0,110); tg.addColorStop(0,'rgba(0,0,0,.45)'); tg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = tg; ctx.fillRect(0,0,TEX_W,110);
+  ctx.fillStyle = '#fff';
+  ctx.font = '500 20px "JetBrains Mono", monospace'; ctx.textBaseline = 'top';
+  ctx.fillText(String(i+1).padStart(2,'0') + ' / ' + PROJECTS.length, 32, 30);
+  ctx.textAlign = 'right'; ctx.fillText(String(p.year), TEX_W-32, 30); ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '700 62px "Space Grotesk", sans-serif';
+  ctx.fillText(p.title, 30, TEX_H-70);
+  ctx.globalAlpha = .7; ctx.font = '400 19px "JetBrains Mono", monospace';
+  ctx.fillText(p.cat.toUpperCase() + '  ·  ' + p.client, 32, TEX_H-36);
+  ctx.globalAlpha = 1;
+  return cv;
+}
+
+/* =========================================================
+   THREE.JS SCENE
+   ========================================================= */
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x0b0908, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0b0908, 18, 92);
+const camera = new THREE.PerspectiveCamera(55, 1, .1, 200);
+const CAM_Z = 10;
+camera.position.set(0, 0, CAM_Z);
+
+/* =========================================================
+   STARLIGHT (fibre-optic headliner look, warm black + champagne stars)
+   ========================================================= */
+const STAR_COLORS = [[1,.97,.9],[1,.88,.66],[.98,.8,.55],[1,.93,.84],[.95,.78,.72]].map(c => new THREE.Color(...c));
+function makeStars(count){
+  const pos = new Float32Array(count*3), col = new Float32Array(count*3);
+  const size = new Float32Array(count), phase = new Float32Array(count), spd = new Float32Array(count);
+  for(let i=0;i<count;i++){
+    // dome in front of the camera, a little denser toward the vanishing point
+    const u = Math.random(), v = Math.random();
+    const theta = u*TAU, cosPhi = 1 - Math.pow(v, 1.35)*1.15; // bias toward -Z
+    const sinPhi = Math.sqrt(Math.max(0, 1 - cosPhi*cosPhi));
+    const r = 120 + Math.random()*40;
+    pos[i*3]   = Math.cos(theta)*sinPhi*r*1.2;
+    pos[i*3+1] = Math.sin(theta)*sinPhi*r*.8;
+    pos[i*3+2] = CAM_Z - cosPhi*r;
+    const c = STAR_COLORS[(Math.random()*STAR_COLORS.length)|0];
+    col.set([c.r, c.g, c.b], i*3);
+    const big = Math.random() < .04;
+    size[i]  = big ? 3.2 + Math.random()*2.2 : .9 + Math.pow(Math.random(), 3)*2.2;
+    phase[i] = Math.random()*TAU;
+    spd[i]   = .4 + Math.random()*2.2;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  g.setAttribute('color', new THREE.BufferAttribute(col,3));
+  g.setAttribute('aSize', new THREE.BufferAttribute(size,1));
+  g.setAttribute('aPhase', new THREE.BufferAttribute(phase,1));
+  g.setAttribute('aSpeed', new THREE.BufferAttribute(spd,1));
+  const mat = new THREE.ShaderMaterial({
+    uniforms:{ uTime:{value:0}, uPR:{value:renderer.getPixelRatio()}, uDim:{value:1} },
+    vertexShader:`
+      attribute float aSize; attribute float aPhase; attribute float aSpeed;
+      uniform float uTime; uniform float uPR;
+      varying vec3 vCol; varying float vTw;
+      void main(){
+        vCol = color;
+        float tw = .55 + .45*sin(uTime*aSpeed + aPhase);
+        tw *= .85 + .15*sin(uTime*aSpeed*3.7 + aPhase*2.0);  // fibre-optic shimmer
+        vTw = tw;
+        gl_PointSize = aSize * uPR * (.7 + .6*tw) * 2.6;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+      }`,
+    fragmentShader:`
+      uniform float uDim;
+      varying vec3 vCol; varying float vTw;
+      void main(){
+        float d = length(gl_PointCoord - .5);
+        float core = smoothstep(.2, .0, d);
+        float glow = pow(smoothstep(.5, .0, d), 2.0) * .85;
+        float a = (core + glow) * vTw * uDim;
+        if(a < .01) discard;
+        gl_FragColor = vec4(vCol * (core*1.6 + glow), a);
+      }`,
+    vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false,
+  });
+  return new THREE.Points(g, mat);
+}
+const stars = makeStars(innerWidth < 760 ? 3000 : 6500);
+scene.add(stars);
+
+/* soft warm haze at the vanishing point */
+const haze = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, fog:false, blending:THREE.AdditiveBlending,
+  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying vec2 vUv; void main(){
+    vec2 p = (vUv - .5) * vec2(1.6, 1.0);
+    float d = length(p);
+    float a = smoothstep(.55, .0, d) * .10;
+    gl_FragColor = vec4(vec3(1., .78, .52) * a, a);
+  }`,
+}));
+haze.position.z = -140;
+scene.add(haze);
+
+/* shooting stars */
+const shootMat = () => new THREE.ShaderMaterial({
+  uniforms:{ uA:{value:0} }, transparent:true, depthWrite:false, fog:false, blending:THREE.AdditiveBlending,
+  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform float uA; varying vec2 vUv; void main(){
+    float tail = pow(vUv.x, 3.0);
+    float w = 1.0 - abs(vUv.y - .5)*2.0;
+    float a = tail * w * w * uA;
+    gl_FragColor = vec4(vec3(1., .92, .78) * a, a);
+  }`,
+});
+const shooters = Array.from({length:3}, () => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(16, .22), shootMat());
+  m.visible = false; scene.add(m);
+  return { m, life:0, dur:1, vx:0, vy:0, next: 2 + Math.random()*6 };
+});
+function updateShooters(dt){
+  for(const s of shooters){
+    if(!s.m.visible){
+      s.next -= dt;
+      if(s.next <= 0){
+        const dir = Math.random() < .5 ? 1 : -1;            // horizontal travel direction
+        const rot = Math.atan2(-(.3 + Math.random()*.4), dir); // head (+x local) points along travel
+        s.m.position.set(-dir*(20 + Math.random()*60), 25 + Math.random()*35, -120);
+        s.m.rotation.z = rot;
+        const sp = 70 + Math.random()*40;
+        s.vx = Math.cos(rot)*sp; s.vy = Math.sin(rot)*sp;
+        s.life = 0; s.dur = .9 + Math.random()*.6; s.m.visible = true;
+      }
+      continue;
+    }
+    s.life += dt;
+    const t = s.life / s.dur;
+    s.m.position.x += s.vx*dt; s.m.position.y += s.vy*dt;
+    s.m.material.uniforms.uA.value = Math.sin(Math.PI*Math.min(1,t)) * .9;
+    if(t >= 1){ s.m.visible = false; s.next = 4 + Math.random()*8; }
+  }
+}
+
+function roundedRectGeo(w, h, r, seg = 8){
+  const s = new THREE.Shape(), x = -w/2, y = -h/2;
+  s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r);
+  s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r);
+  s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+  const g = new THREE.ShapeGeometry(s, seg);
+  const uv = g.attributes.uv, pos = g.attributes.position;
+  for(let k=0;k<uv.count;k++) uv.setXY(k, (pos.getX(k)-x)/w, (pos.getY(k)-y)/h);
+  return g;
+}
+const CW = 3, CH = CW * TEX_H / TEX_W, CR = .2;
+const cardGeo = roundedRectGeo(CW, CH, CR);
+const edgeGeo = roundedRectGeo(CW+.1, CH+.1, CR+.05);
+
+let textures = [], posters = [];
+function buildTextures(){
+  textures.forEach(t => t.dispose());
+  textures = []; posters = [];
+  PROJECTS.forEach((p,i) => {
+    const cv = makeCardCanvas(p,i);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    textures.push(tex); posters.push(cv.toDataURL('image/jpeg', .85));
+  });
+}
+buildTextures();
+
+/* corridor of cards: they enter from the sides (just behind the camera)
+   and travel AWAY from the viewer into the central vanishing point */
+const SPAWN_Z = 12, FAR_Z = -100, DEPTH = SPAWN_Z - FAR_Z, N = 46;
+
+const cards = [];
+const R = Math.random;
+const DEG = Math.PI / 180;
+function placeCard(c, z){
+  c.side = c.side ?? (cards.length % 2 ? 1 : -1);
+  c.x = c.side * (2.9 + R()*4.8);
+  c.y = (R()-.5) * 6.6;
+  c.z = z;
+  // end pose reached at the far end: ~80° on Y (turned toward the centre)
+  // plus some X / Z tilt so the turn reads as a full 3D move, not a flat hinge
+  c.ryEnd = -c.side * (80 + R()*10) * DEG;
+  c.rxEnd = (R()-.5) * 40 * DEG;
+  c.rzEnd = (R()-.5) * 24 * DEG;
+  c.s = .8 + R()*.5;
+  c.phase = R()*TAU;
+  c.f1 = .35 + R()*.35; c.f2 = .3 + R()*.4; c.f3 = .25 + R()*.3;   // floating frequencies
+}
+// easy-ease (cubic in-out)
+const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+const clamp01 = t => Math.max(0, Math.min(1, t));
+// The turn happens while the card shrinks from ~30% to ~10% of its starting size
+// (distance from camera 4 → ~13 → ~40). Using apparent scale ≈ START_DIST / dist.
+const START_DIST = 4;
+const TURN_FROM = START_DIST / .30, TURN_TO = START_DIST / .10;
+for(let i=0;i<N;i++){
+  const pi = i % PROJECTS.length;
+  const mat = new THREE.MeshBasicMaterial({ map: textures[pi], fog:true });
+  const mesh = new THREE.Mesh(cardGeo, mat);
+  const edge = new THREE.Mesh(edgeGeo, new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0, fog:false, depthWrite:false }));
+  edge.position.z = -.01; mesh.add(edge);
+  const c = { mesh, edge, pi, h:0, dim:1, side: i%2 ? 1 : -1 };
+  placeCard(c, SPAWN_Z - (i + R()*.6) * DEPTH / N);
+  mesh.userData.card = c;
+  scene.add(mesh); cards.push(c);
+}
+// re-apply textures after webfonts load so card typography uses the real fonts
+document.fonts?.ready.then(() => {
+  buildTextures();
+  cards.forEach(c => { c.mesh.material.map = textures[c.pi]; c.mesh.material.needsUpdate = true; });
+});
+
+/* =========================================================
+   STATE / INTERACTION
+   ========================================================= */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BASE_SPEED = reduceMotion ? 1.6 : 7 * .7;   // new 1× = 0.7 of the previous speed
+const HOVER_SPEED = .3;                              // 0.3 of the new 1× while hovering
+let speed = 1, targetSpeed = 1;
+let hovered = null, openCard = null, busy = false;
+const pointer = new THREE.Vector2(), ndc = { x:0, y:0, inside:false };
+const raycaster = new THREE.Raycaster();
+const meshes = cards.map(c => c.mesh);
+
+addEventListener('pointermove', e => {
+  ndc.x = e.clientX/innerWidth*2-1; ndc.y = -(e.clientY/innerHeight*2-1); ndc.inside = true;
+});
+document.addEventListener('pointerleave', () => { ndc.inside = false; });
+canvas.addEventListener('click', e => {
+  ndc.x = e.clientX/innerWidth*2-1; ndc.y = -(e.clientY/innerHeight*2-1); ndc.inside = true;
+  const hit = pick();
+  if(hit && !openCard && !busy) open(hit);
+});
+
+function pick(){
+  if(!ndc.inside) return null;
+  pointer.set(ndc.x, ndc.y);
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(meshes, false);
+  return hits.length ? hits[0].object.userData.card : null;
+}
+
+/* hover label */
+const label = document.getElementById('label');
+const lIdx = label.querySelector('.idx'), lTitle = label.querySelector('h3'), lMeta = label.querySelector('.meta');
+let labelFor = null;
+const v3 = new THREE.Vector3();
+function toScreen(mesh, lx, ly){
+  v3.set(lx, ly, 0).applyMatrix4(mesh.matrixWorld).project(camera);
+  return { x:(v3.x+1)/2*innerWidth, y:(1-v3.y)/2*innerHeight };
+}
+function updateLabel(){
+  const c = openCard ? null : hovered;
+  if(c !== labelFor){
+    labelFor = c;
+    if(c){
+      const p = PROJECTS[c.pi];
+      lIdx.textContent = `${String(c.pi+1).padStart(2,'0')} — ${p.cat}`;
+      lTitle.textContent = p.title;
+      lMeta.innerHTML = `${p.client}<br>${p.year} · ${fmt(p.dur)}`;
+    }
+    label.classList.toggle('on', !!c);
+  }
+  if(!c) return;
+  // put label on the side of the card that faces the centre of the screen
+  const sc = toScreen(c.mesh, 0, 0);
+  const toRight = sc.x < innerWidth/2;
+  const a = toScreen(c.mesh, (toRight ? 1 : -1) * CW/2, CH/2);
+  label.classList.toggle('right', !toRight);
+  const lx = toRight ? a.x + 22 : a.x - 22 - label.offsetWidth;
+  const ly = Math.max(80, Math.min(innerHeight - label.offsetHeight - 20, a.y));
+  label.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+}
+
+/* =========================================================
+   MODAL (open / close as a morph from the 3D card)
+   ========================================================= */
+const hero = document.getElementById('hero');
+const modal = document.getElementById('modal'), backdrop = document.getElementById('backdrop');
+const poster = modal.querySelector('.poster'), content = modal.querySelector('.content');
+const video = document.getElementById('video'), vcanvas = document.getElementById('vcanvas'), vctx = vcanvas.getContext('2d');
+const ppBtn = document.getElementById('pp'), prog = document.getElementById('prog'), timeEl = document.getElementById('time');
+const ICON_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const ICON_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const vid = { playing:false, t:0, dur:30 };
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+function cardRect(c){
+  const pts = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy]) => toScreen(c.mesh, sx*CW/2, sy*CH/2));
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.y);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs)-x, h: Math.max(...ys)-y };
+}
+function finalRect(){
+  const mobile = innerWidth < 760;
+  const w = mobile ? innerWidth*.92 : Math.min(1240, innerWidth*.88);
+  const h = mobile ? innerHeight*.86 : Math.min(w*.52, innerHeight*.8);
+  return { x:(innerWidth-w)/2, y:(innerHeight-h)/2, w, h };
+}
+const kf = (r, rad) => ({ left:r.x+'px', top:r.y+'px', width:r.w+'px', height:r.h+'px', borderRadius:rad+'px' });
+
+function layoutContent(){
+  const f = finalRect();
+  content.style.width = f.w+'px'; content.style.height = f.h+'px';
+  if(innerWidth >= 760) video.style.height = f.h+'px'; else video.style.height = '';
+  const dpr = Math.min(devicePixelRatio, 1.5);
+  vcanvas.width = Math.round(video.clientWidth*dpr); vcanvas.height = Math.round(video.clientHeight*dpr);
+  renderVideo();
+  return f;
+}
+
+function fillModal(c){
+  const p = PROJECTS[c.pi];
+  poster.src = posters[c.pi];
+  document.getElementById('mIdx').textContent = `${String(c.pi+1).padStart(2,'0')} / ${PROJECTS.length} · ${p.cat}`;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mMeta').innerHTML =
+    [['Client',p.client],['Year',p.year],['Role',ROLES[c.pi%ROLES.length]],['Duration',fmt(p.dur)]]
+    .map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('mTags').innerHTML = p.tools.map(t => `<span>${t}</span>`).join('');
+  document.getElementById('vTag').textContent = `${p.title.toUpperCase()} — PREVIEW`;
+  vid.t = 0; vid.dur = p.dur; setPlaying(false);
+}
+
+function open(c){
+  busy = true; openCard = c; hovered = c; targetSpeed = 0;
+  const from = cardRect(c);
+  fillModal(c);
+  modal.style.display = 'block';
+  const to = layoutContent();
+  c.mesh.visible = false;
+  hero.classList.add('dim'); backdrop.classList.add('on');
+  label.classList.remove('on'); labelFor = null;
+  const anim = modal.animate([kf(from, from.w*.07), kf(to, 36)], { duration:800, easing:'cubic-bezier(.77,0,.18,1)', fill:'forwards' });
+  anim.onfinish = () => {
+    Object.assign(modal.style, kf(to, 36)); anim.cancel();
+    modal.classList.add('ready'); busy = false;
+    document.getElementById('close').focus({ preventScroll:true });
+  };
+}
+
+function close(){
+  if(!openCard || busy) return;
+  busy = true; setPlaying(false);
+  modal.classList.remove('ready');
+  hero.classList.remove('dim'); backdrop.classList.remove('on');
+  const c = openCard;
+  setTimeout(() => {
+    const from = { x:modal.offsetLeft, y:modal.offsetTop, w:modal.offsetWidth, h:modal.offsetHeight };
+    const to = cardRect(c);
+    const anim = modal.animate([kf(from, 36), kf(to, to.w*.07)], { duration:650, easing:'cubic-bezier(.77,0,.18,1)', fill:'forwards' });
+    anim.onfinish = () => {
+      c.mesh.visible = true;
+      modal.style.display = 'none'; anim.cancel();
+      openCard = null; busy = false; targetSpeed = 1;
+    };
+  }, 220);
+}
+
+document.getElementById('close').addEventListener('click', close);
+backdrop.addEventListener('click', close);
+addEventListener('keydown', e => {
+  if(e.key === 'Escape') close();
+  if(e.key === ' ' && openCard && !busy){ e.preventDefault(); setPlaying(!vid.playing); }
+});
+addEventListener('resize', () => { if(openCard && !busy){ const f = layoutContent(); Object.assign(modal.style, kf(f,36)); } });
+
+/* fake video player driven by the same generative artwork */
+function setPlaying(on){
+  vid.playing = on;
+  video.classList.toggle('playing', on);
+  ppBtn.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+}
+function renderVideo(){
+  if(!openCard) return;
+  drawArt(vctx, vcanvas.width, vcanvas.height, PROJECTS[openCard.pi], openCard.pi, vid.t);
+  prog.style.width = (vid.t/vid.dur*100)+'%';
+  timeEl.textContent = `${fmt(vid.t)} / ${fmt(vid.dur)}`;
+}
+document.getElementById('bigPlay').addEventListener('click', () => setPlaying(true));
+ppBtn.addEventListener('click', () => setPlaying(!vid.playing));
+vcanvas.addEventListener('click', () => setPlaying(!vid.playing));
+document.getElementById('track').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  vid.t = (e.clientX - r.left)/r.width * vid.dur; renderVideo();
+});
+
+/* =========================================================
+   LOOP
+   ========================================================= */
+const speedBar = document.getElementById('speedBar'), speedVal = document.getElementById('speedVal');
+const clock = new THREE.Clock();
+const lerp = (a,b,t) => a + (b-a)*t;
+const damp = (dt, tau) => 1 - Math.exp(-dt/tau);
+
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  camera.fov = w < 760 ? 72 : 55;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function tick(){
+  const dt = Math.min(clock.getDelta(), 1/20), time = clock.elapsedTime;
+
+  // hover detection (frozen while a card is open / animating)
+  if(!openCard && !busy){
+    hovered = pick();
+    targetSpeed = hovered ? HOVER_SPEED : 1;
+    canvas.style.cursor = hovered ? 'pointer' : '';
+  }
+
+  // speed eases to target in ~0.1s
+  speed = lerp(speed, targetSpeed, damp(dt, .1));
+  speedBar.style.transform = `scaleX(${speed})`;
+  speedVal.textContent = speed.toFixed(2) + '×';
+
+  // camera parallax
+  const px = openCard ? 0 : (ndc.inside ? ndc.x : 0), py = openCard ? 0 : (ndc.inside ? ndc.y : 0);
+  camera.position.x = lerp(camera.position.x, px*.9, damp(dt,.6));
+  camera.position.y = lerp(camera.position.y, py*.5, damp(dt,.6));
+  camera.lookAt(0, 0, -40);
+
+  const anyFocus = !!(hovered || openCard);
+  for(const c of cards){
+    // progress of the 3D turn: 0 while big & close, 1 once shrunk to ~10%
+    const dist = CAM_Z - c.z;
+    const e = easeInOut(clamp01((dist - TURN_FROM) / (TURN_TO - TURN_FROM)));
+
+    // move away into the vanishing point; accelerate through the turn
+    c.z -= BASE_SPEED * speed * (1 + .9*e) * dt;
+    if(c.z < FAR_Z && c !== openCard){ placeCard(c, c.z + DEPTH); }
+
+    const isH = c === hovered || c === openCard;
+    c.h = lerp(c.h, isH ? 1 : 0, damp(dt, .12));
+    c.dim = lerp(c.dim, anyFocus ? (isH ? 1 : .32) : 1, damp(dt, .15));
+
+    const h = c.h, m = c.mesh, k = 1 - h;
+    // gentle floating on every axis
+    const fx = Math.cos(time*c.f2 + c.phase)*.14, fy = Math.sin(time*c.f1 + c.phase)*.2;
+    m.position.set(
+      lerp(c.x + fx, c.x*.72, h),
+      lerp(c.y + fy, c.y*.8, h),
+      c.z + 2.2*h
+    );
+    m.rotation.set(
+      (c.rxEnd*e + Math.sin(time*c.f2 + c.phase*1.3)*.07) * k,
+      (c.ryEnd*e + Math.sin(time*c.f1 + c.phase)*.1) * k,
+      (c.rzEnd*e + Math.sin(time*c.f3 + c.phase*.7)*.05) * k
+    );
+    m.scale.setScalar(c.s * (1 + .14*h));
+    m.material.color.setScalar(c.dim);
+    c.edge.material.opacity = h*.9;
+  }
+
+  stars.material.uniforms.uTime.value = time;
+  stars.material.uniforms.uDim.value = lerp(stars.material.uniforms.uDim.value, anyFocus ? .55 : 1, damp(dt, .2));
+  updateShooters(dt);
+
+  renderer.render(scene, camera);
+  updateLabel();
+
+  if(openCard && vid.playing){
+    vid.t += dt; if(vid.t >= vid.dur) vid.t = 0;
+    renderVideo();
+  }
+  requestAnimationFrame(tick);
+}
+setPlaying(false);
+tick();
+</script>
+</body>
+</html>
