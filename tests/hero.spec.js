@@ -49,23 +49,35 @@ test.describe('3D hero (ported from ziad-karam-hero/index.html)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await gotoReady(page);
     await page.waitForTimeout(1500);
-    let hit = null;
-    for (let y = 150; y < 760 && !hit; y += 50) for (let x = 80; x < 1400 && !hit; x += 50) {
-      await page.mouse.move(x, y);
-      await page.waitForTimeout(40);
-      if (await page.locator('#heroLabel.on').count()) hit = { x, y };
+    const lb = page.locator('#lb');
+    let title = null, slowed = false;
+    // cards keep drifting (slowly) under the pointer, so: find one, check the slow-down, click; re-scan if it slid away
+    for (let attempt = 0; attempt < 3 && !(await lb.isVisible()); attempt++) {
+      let hit = null;
+      for (let y = 150; y < 760 && !hit; y += 50) for (let x = 80; x < 1400 && !hit; x += 50) {
+        await page.mouse.move(x, y);
+        await page.waitForTimeout(40);
+        if (await page.locator('#heroLabel.on').count()) hit = { x, y };
+      }
+      expect(hit, 'found a card under the pointer').not.toBeNull();
+      // headless software WebGL runs at ~5–10 fps, so the eased speed needs a moment to settle
+      slowed ||= await expect.poll(async () => parseFloat(await page.locator('#heroSpeedVal').textContent()), { timeout: 8000 })
+        .toBeLessThan(0.45).then(() => true, () => false);
+      if (await page.locator('#heroLabel.on').count()) {
+        title = await page.locator('#heroLabel .ttl').textContent();
+        await page.mouse.click(hit.x, hit.y);
+        await page.waitForTimeout(300);
+      }
     }
-    expect(hit, 'found a card under the pointer').not.toBeNull();
-    await expect.poll(async () => parseFloat(await page.locator('#heroSpeedVal').textContent())).toBeLessThan(0.45);
-    const title = await page.locator('#heroLabel .ttl').textContent();
-    await page.mouse.click(hit.x, hit.y);
-    await expect(page.locator('#lb')).toHaveClass(/ready/);
+    expect(slowed, 'hover slowed the stream to ~0.3×').toBe(true);
+    await expect(lb).toHaveClass(/ready/);
     await expect(page.locator('#lbTitle')).toHaveText(title);
     await expect(page.locator('#hero')).toHaveClass(/dim/);
     await page.keyboard.press('Escape');
     await expect(page.locator('#lb')).toBeHidden();
     await expect(page.locator('#hero')).not.toHaveClass(/dim/);
-    await page.mouse.move(5, 890);
+    // pointer leaves the page (cards drift randomly, so any on-canvas spot could still hover one)
+    await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerleave')));
     await expect.poll(async () => parseFloat(await page.locator('#heroSpeedVal').textContent())).toBeGreaterThan(0.9);
   });
 
