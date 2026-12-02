@@ -12,10 +12,12 @@ export const WIDTHS = [375, 390, 768, 1024, 1440, 1920];
  *  1. Chromium SwiftShader (software WebGL, used because headless has no GPU) performance notices
  *     "GL Driver Message … GPU stall due to ReadPixels" — emitted by the driver, not by page code.
  *  2. Aborted *video* range requests: browsers cancel in-flight media ranges by design when a
- *     video is paused/unloaded (net::ERR_ABORTED / NS_BINDING_ABORTED / "cancelled").
+ *     video is paused/unloaded (net::ERR_ABORTED / NS_BINDING_ABORTED / "cancelled"), and Firefox drops
+ *     duplicate media requests it can serve from its media cache (NS_ERROR_PARSED_DATA_CACHED).
  */
 const GL_NOISE = /GL Driver Message|GPU stall due to ReadPixels|Blit feedback loop|WebGL.*(performance|GL_INVALID_OPERATION: glBlitFramebuffer)/i;
-const ABORT = /ERR_ABORTED|NS_BINDING_ABORTED|cancelled|Load request cancelled|interrupted/i;
+// NS_ERROR_PARSED_DATA_CACHED: Firefox drops a duplicate media request because the bytes are already in its media cache
+const ABORT = /ERR_ABORTED|NS_BINDING_ABORTED|NS_ERROR_PARSED_DATA_CACHED|cancelled|Load request cancelled|interrupted/i;
 
 export function watch(page) {
   const issues = [];

@@ -80,13 +80,18 @@ test.describe('playback', () => {
         const v = document.createElement('video');
         v.muted = true; v.playsInline = true; v.preload = 'auto';
         const done = (err) => { clearTimeout(t); v.pause(); v.removeAttribute('src'); v.load(); resolve(err); };
-        const t = setTimeout(() => done(`timeout rs=${v.readyState}`), 30000);
+        const t = setTimeout(() => done(`timeout rs=${v.readyState}`), 45000);
         v.addEventListener('error', () => done(`error ${v.error && v.error.code}`), { once: true });
         v.addEventListener('loadeddata', async () => {
           if (v.readyState < 2) return done(`readyState ${v.readyState}`);
           try { await v.play(); } catch (e) { return done('play() rejected: ' + e.name); }
-          const t0 = v.currentTime;
-          setTimeout(() => done(v.currentTime > t0 ? null : `did not advance (${t0})`), 700);
+          // over a real network a 1080p file may still be buffering: allow up to 10 s of real progress
+          const t0 = v.currentTime, started = Date.now();
+          (function check() {
+            if (v.currentTime > t0 + 0.2) return done(null);
+            if (Date.now() - started > 10000) return done(`did not advance (${t0} → ${v.currentTime}, rs=${v.readyState})`);
+            setTimeout(check, 250);
+          })();
         }, { once: true });
         v.src = url;
       });
